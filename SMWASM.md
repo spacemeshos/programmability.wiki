@@ -1,4 +1,13 @@
-## Requirements for the Spacemesh wasm-based VM and toolchain
+# SM-WASM
+This repo contains the design docs and a high level overview of `sm-wasm` - Spacemesh flavored WebAssembly
+
+## About WASM
+
+> WebAssembly (abbreviated Wasm) is a binary instruction format for a stack-based virtual machine. Wasm is designed as a portable target for compilation of high-level languages like C/C++/Rust, enabling deployment on the web for client and server applications.
+
+https://webassembly.org/
+
+Please read the [wasm design docs](https://github.com/WebAssembly/design) first.
 
 
 ### Definitions
@@ -17,9 +26,10 @@
 - `sm-std` - The spacemesh standard runtime library. Provides bindings to the programs and accounts runtime state and utility functions. Provided in WASM and is bindable from higher-level dialects such as `sm-rust` as part of the toolchain
 - `sm-std-interface` - The interface definitions for the methods provided by and implemented by `sm-std`
 
-### Intro
+### Project Goals
+Fully specify sm-wasm opcodes, injected metered code, the vm, the std-library and the various tools used in the main dev workflows.
 
 
 ### Related projects
-- ewasm
-- partity-wasm
+- [ewasm](https://github.com/ewasm/design)
+- [partity-wasm](https://github.com/paritytech/pwasm-tutorial)
