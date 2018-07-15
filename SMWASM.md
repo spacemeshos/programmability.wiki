@@ -9,15 +9,15 @@
 - `sm-vm` - The Spacemesh virtual machine executing `programmed transactions` on `sm-applets`
 - `sm-wasm` - a deterministic subset of the wasm instructions set. e.g. excluding floating points ops and possible `NaN` floating points ops results depending on operands runtime values. The language of `Spacemesh Applets`
 - `sm-rust` - a subset of the Rust programming language that produces valid `sm-wasm` when compiled to wasm
-- `Gas` and `Metered Execution` -
-- `Gas Injection` -
-- `sm-deployer` -
+- `Metered Execution` - Runtime sm-applets methods execution that implements gas metering and determines the amount of gas used by a method execution at runtime
+- `Gas Injection` - The process of injecting `metered execution` wasm code to `sm-applets`
+- `sm-deployer` - A runtime component which is a part of the sm full node softwre package that injects gas metering code to `sm-applets` and deployes them to the blockmesh
 - `sm-vm` - A metered sm-wasm interpreter supporting `metered execution`
-- `sm-toolchain` -
+- `sm-toolchain` - The developers tools that enable writing, debugging, testing and deploying `sm-applets`
 - `sm-std` - The spacemesh standard runtime library. Provides bindings to the programs and accounts runtime state and utility functions. Provided in WASM and is bindable from higher-level dialects such as `sm-rust` as part of the toolchain
+- `sm-std-interface` - The interface definitions for the methods provided by and implemented by `sm-std`
 
 ### Intro
-
 
 
 ### Related projects
