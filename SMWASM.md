@@ -29,7 +29,10 @@ Please read the [wasm design docs](https://github.com/WebAssembly/design) first.
 ### Project Goals
 Fully specify sm-wasm opcodes, injected metered code, the vm, the std-library and the various tools used in the main dev workflows.
 
-
 ### Related projects
 - [ewasm](https://github.com/ewasm/design)
 - [partity-wasm](https://github.com/paritytech/pwasm-tutorial)
+
+### Get up to speed on WASM smart contracts tech
+- Do the [parity-wasm-tutorial](https://github.com/paritytech/pwasm-tutorial)
+- Watch these videos: [video 1](https://www.youtube.com/watch?v=2qXdPKlGh9g), [video 2](https://www.youtube.com/watch?v=Adcn-L59LRs)
