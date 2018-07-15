@@ -2,4 +2,4 @@
 
 ## Specs
 
-- [SMWASM](https://github.com/spacemeshos/programmability/wiki/SMWASM)
+- [SM-WASM](https://github.com/spacemeshos/programmability/wiki/SM-WASM)
