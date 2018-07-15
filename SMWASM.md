@@ -1,0 +1,1 @@
+Requirements for the Spacemesh wasm-based VM and toolchain
