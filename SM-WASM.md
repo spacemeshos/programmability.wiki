@@ -7,7 +7,7 @@ This repo contains the design docs and a high level overview of `sm-wasm`. Space
 
 https://webassembly.org/
 
-Please read the [wasm design docs](https://github.com/WebAssembly/design) first.
+Please read the [wasm design docs](https://github.com/WebAssembly/design) first and the [design rationale](https://github.com/WebAssembly/design/blob/master/Rationale.md).
 
 ### Definitions
 
@@ -15,7 +15,7 @@ Please read the [wasm design docs](https://github.com/WebAssembly/design) first.
 - `sm-applets` - aka smart contracts. Blockmesh programs callable by users and other programs using `code transactions`. The Spacemesh global computer is formed by users calling methods on deployed `sm-applets`. Applets can be coded with any high-level language such as Rust that supports compiling to `sm-wasm` binary code and binding to methods in the `sm-std` library at runtime
 - `Code Transactions` - transactions calling `sm-applets` deployed on the Spacemesh global computer by users or by other `sm-applets`
 - `sm-vm` - The Spacemesh virtual machine executing `programmed transactions` on `sm-applets`
-- `sm-wasm` - a deterministic subset of the wasm instructions set. e.g. excluding floating points ops and possible `NaN` floating points ops results depending on operands runtime values. The language of `Spacemesh Applets`
+- `sm-wasm` - a deterministic subset of the wasm instructions set. e.g. excluding floating points ops and possible `NaN` floating points ops results which have an undefined sign bit. The language of `Spacemesh Applets`
 - `sm-rust` - a subset of the Rust programming language that produces valid `sm-wasm` when compiled to wasm
 - `Metered Execution` - Runtime sm-applets methods execution that implements gas metering and determines the amount of gas used by a method execution at runtime
 - `Gas Injection` - The process of injecting `metered execution` wasm code to `sm-applets`
@@ -28,6 +28,7 @@ Please read the [wasm design docs](https://github.com/WebAssembly/design) first.
 ### Project Goals
 - Fully specify sm-wasm opcodes, injected metered code, the vm, the metering process, the std-library and the various tools used in the main dev workflows.
 - Provide tutorials, walkthroughs and examples for coding, testing and deploying smart contracts in rust to the Spacemesh testnet and mainnet
+- Specify a substet of wasm to remove some local non-determinism. e.g. floating points ops
 
 ### Related projects
 - [ewasm](https://github.com/ewasm/design)
