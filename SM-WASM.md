@@ -23,6 +23,7 @@ Please read the [wasm design docs](https://github.com/WebAssembly/design) first 
 - `sm-toolchain` - The developers tools that enable writing, debugging, testing and deploying `sm-applets`
 - `sm-std` - The spacemesh standard runtime library. Provides bindings to the programs and accounts runtime state and utility functions. Provided in WASM and is bindable from higher-level dialects such as `sm-rust` as part of the toolchain
 - `sm-std-interface` - The interface definitions for the methods provided by and implemented by `sm-std`
+- `sm-debug` - a runtime library for debugging `sm-applets` in testnets
 
 ### Project Goals
 - Fully specify sm-wasm opcodes, injected metered code, the vm, the metering process, the std-library and the various tools used in the main dev workflows.
@@ -38,12 +39,18 @@ Please read the [wasm design docs](https://github.com/WebAssembly/design) first 
 - Watch these videos: [video 1](https://www.youtube.com/watch?v=2qXdPKlGh9g), [video 2](https://www.youtube.com/watch?v=Adcn-L59LRs)
 
 # Epics
-- Specify sm-wasm instruction set
-- Specify sm-std-interface
-- Implement sm-std
-- Implement sm-deployer
-- Implement sm-vm metered execution
-- Implement gas-injection into sm-wasm code
-- Specify sm-applets module format
+- Specify `sm-wasm` valid wasm instruction-set
+- Specify `sm-std-interface` api
+- Implement `sm-std` lib in Spacemesh node
+- Implement `sm-debug` `lib in Spacemesh node
+- Implement `sm-deployer` in Spacemesh node
+    - Implement `gas-injection` into `sm-wasm` code
+    - Validate sm-wasm instruction set
+    - Create valid sm-applet module
+- Implement `sm-vm` `metered execution`
+- Specify `sm-applets` module format
+    - shared memory
+    - entry points
 - Specify sm-rust, sm-c, sm-c++, etc... dialects
-- Implement sm-toolchain components
+    - Subset of higher-level language that compiled to valid sm-wasm instruction set
+- Implement `sm-toolchain` components
