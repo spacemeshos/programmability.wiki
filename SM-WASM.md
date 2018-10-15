@@ -40,6 +40,7 @@ Please read the [wasm design docs](https://github.com/WebAssembly/design) first 
 ### Get up to speed on WASM smart contracts tech
 - Do the [parity-wasm-tutorial](https://github.com/paritytech/pwasm-tutorial)
 - Watch these videos: [video 1](https://www.youtube.com/watch?v=2qXdPKlGh9g), [video 2](https://www.youtube.com/watch?v=Adcn-L59LRs)
+- [EIP48](https://github.com/ethereum/EIPs/issues/48)
 
 ---
 
