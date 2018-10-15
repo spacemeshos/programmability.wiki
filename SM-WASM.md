@@ -76,8 +76,8 @@ The user use cases will be implemented in the Spacemesh Wallet.
     - Subset of a higher-level language that is compiled to valid sm-wasm instruction set
     - Spec must exclude language features which produces invalid sm-wasm instructions.
 - Specify `sm-toolchain` components
-    - Supported high-level langauges
-    - Supported wasm compilers
+    - Supported high-level languages
+    - Supported wasm compilers for each supported high-level language
     - Deploy applet via `Spacemesh App` (debug and productions deployments)
     - Debug and log info in `Spacemesh full node`
     - Execute `code transactions` from the `Spacemesh App`
