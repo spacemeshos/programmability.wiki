@@ -11,7 +11,7 @@ Please read the [wasm design docs](https://github.com/WebAssembly/design) first 
 
 ### Glossary
 
-- `wasm` - Web assembly specs - the common instruction set, the binary formats, and runtime binding to external libs
+- `wasm` - Web assembly specs - the common instruction set, the [binary format](https://github.com/WebAssembly/design/blob/master/BinaryEncoding.md), and runtime binding to external libs
 - `sm-wasm` - a deterministic subset of the wasm instructions set. e.g. excluding floating points ops and possible `NaN` floating points ops results which have an undefined sign bit. sm-wasm is the language of `sm-applets`
 - `sm-applets` - aka smart contracts. Blockmesh programs callable by users and other programs using `code transections`. The Spacemesh global computer is formed by users calling methods on deployed `sm-applets`. Applets can be coded with any high-level language such as Rust that supports compiling to `sm-wasm` binary code and binding to methods in the `sm-std` library at runtime
 - `sm-applet interface` - the structure of a `sm-applet` module. e.g. what imported namespaces are allowed, what symbols should be exported and what exception handlers should be called on exception.
@@ -57,6 +57,8 @@ Please read the [wasm design docs](https://github.com/WebAssembly/design) first 
 2. Execute a `programmed-transaction`
 
 The user use cases will be implemented in the Spacemesh Wallet.
+
+----
 
 # Epics
 - Specify `sm-wasm` valid wasm instructions-set
