@@ -9,16 +9,17 @@ https://webassembly.org/
 
 Please read the [wasm design docs](https://github.com/WebAssembly/design) first and the [design rationale](https://github.com/WebAssembly/design/blob/master/Rationale.md).
 
-### Definitions
+### Glossary
 
 - `wasm` - Web assembly specs - the common instruction set, the binary formats, and runtime binding to external libs
 - `sm-wasm` - a deterministic subset of the wasm instructions set. e.g. excluding floating points ops and possible `NaN` floating points ops results which have an undefined sign bit. sm-wasm is the language of `sm-applets`
 - `sm-applets` - aka smart contracts. Blockmesh programs callable by users and other programs using `code transactions`. The Spacemesh global computer is formed by users calling methods on deployed `sm-applets`. Applets can be coded with any high-level language such as Rust that supports compiling to `sm-wasm` binary code and binding to methods in the `sm-std` library at runtime
+- `sm-applet interface` - the structure of a `sm-applet` module. e.g. what imported namespaces are allowed, what symbols should be exported and what exception handlers should be called on exception.
 - `Code Transactions` - transactions calling `sm-applets` deployed on the Spacemesh global computer by users or by other `sm-applets`
 - `sm-vm` - The Spacemesh virtual machine. It is a metered `sm-wasm` interpreter supporting `metered execution` of `programmed transactions`
 - `sm-rust` - a subset of the Rust programming language that produces valid `sm-wasm` when compiled to wasm
 - `Metered Execution` - Runtime sm-applets methods execution that implements gas metering and determines the amount of gas used by a method execution at runtime
-- `Gas Injection` - The process of injecting `metered execution` wasm code to `sm-applets`
+- `Gas Injection` - The process of injecting `metered execution` wasm code to `sm-applets`. The injection transforms compiled sm-wasm code to deployable sm-wasm code for metered execution
 - `sm-deployer` - A runtime component which is a part of the Spacemesh full node software package that injects gas metering code to `sm-applets` and deployed them to the blockmesh
 - `sm-toolchain` - The developers tools that enable writing, debugging, testing and deploying `sm-applets`
 - `sm-std` - The spacemesh standard runtime library. Provides bindings to the programs and accounts runtime state and utility functions. Provided in WASM and is bindable from higher-level dialects such as `sm-rust` as part of the toolchain
@@ -38,9 +39,26 @@ Please read the [wasm design docs](https://github.com/WebAssembly/design) first 
 - Do the [parity-wasm-tutorial](https://github.com/paritytech/pwasm-tutorial)
 - Watch these videos: [video 1](https://www.youtube.com/watch?v=2qXdPKlGh9g), [video 2](https://www.youtube.com/watch?v=Adcn-L59LRs)
 
+# Use Cases
+
+## Developer Main Use Case
+1. Write an applet in a high-level language
+2. Compile applet `sm-wasm`
+3. Deploy applet to a testnet (this includes sm-wasm validation)
+4. Debug applet on a testnet
+5. Deploy applet to mainent
+6. Perform additional tests on mainent
+
+## User Main Use Case
+1. Read current applet state
+2. Execute a `programmed-transaction`
+
+The user use cases will be implemented in the Spacemesh Wallet.
+
 # Epics
 - Specify `sm-wasm` valid wasm instruction-set
 - Specify `sm-std-interface` api
+- Specify `sm-applets interface`
 - Implement `sm-std` lib in Spacemesh node
 - Implement `sm-debug` `lib in Spacemesh node
 - Implement `sm-deployer` in Spacemesh node
