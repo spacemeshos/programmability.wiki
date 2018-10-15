@@ -20,7 +20,7 @@ Please read the [wasm design docs](https://github.com/WebAssembly/design) first 
 - `sm-rust` - a subset of the Rust programming language that produces valid `sm-wasm` when compiled to wasm
 - `Metered Execution` - Runtime sm-applets methods execution that implements gas metering and determines the amount of gas used by a method execution at runtime
 - `Gas Injection` - The process of injecting `metered execution` wasm code to `sm-applets`. The injection transforms compiled sm-wasm code to deployable sm-wasm code for metered execution
-- `sm-deployer` - A runtime component which is a part of the Spacemesh full node software package that injects gas metering code to `sm-applets` and deployed them to the blockmesh
+- `sm-deployer` - A runtime component which is a part of the Spacemesh full node software package that: (1) validates sm-wasm code, (2) injects gas metering code to `sm-applets` and (3) creates a deployable wasm binary
 - `sm-toolchain` - The developers tools that enable writing, debugging, testing and deploying `sm-applets`
 - `sm-std` - The spacemesh standard runtime library. Provides bindings to the programs and accounts runtime state and utility functions. Provided in WASM and is bindable from higher-level dialects such as `sm-rust` as part of the toolchain
 - `sm-std-interface` - The interface definitions for the methods provided by and implemented by `sm-std`
@@ -64,6 +64,8 @@ The user use cases will be implemented in the Spacemesh Wallet.
 # Epics
 - Specify `sm-wasm` valid wasm instructions-set
 - Specify `sm-std-interface` api
+    - Read blockmesh state
+    - Concrete types (big int, hash, address, etc...)
 - Implement `sm-std` lib in Spacemesh node
 - Specify the common `sm-applets interface`
 - Specify `sm-applet` interface
@@ -72,9 +74,10 @@ The user use cases will be implemented in the Spacemesh Wallet.
     - Definition of exported transactional methods
 - Design and implement `sm-debug` `lib in Spacemesh node
 - Design and implement `sm-deployer` in Spacemesh node
-    - Implement `gas-injection` into `sm-wasm` code
-    - Validate sm-wasm instruction set
-    - Create valid sm-applet module
+    1. Validate sm-wasm instructions set
+    2. Implement `gas-injection` into Applet's `sm-wasm` code
+    3. Create deployable applet wasm module
+    4. Create the applet's `sm-applet interface`
 - Design and implement `sm-vm` `metered execution` of `code transactions`
 - Specify `sm-applets` module format
     - exported shared memory
