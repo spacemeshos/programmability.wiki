@@ -13,10 +13,10 @@ Please read the [wasm design docs](https://github.com/WebAssembly/design) first 
 
 - `wasm` - Web assembly specs - the common instruction set, the binary formats, and runtime binding to external libs
 - `sm-wasm` - a deterministic subset of the wasm instructions set. e.g. excluding floating points ops and possible `NaN` floating points ops results which have an undefined sign bit. sm-wasm is the language of `sm-applets`
-- `sm-applets` - aka smart contracts. Blockmesh programs callable by users and other programs using `code transactions`. The Spacemesh global computer is formed by users calling methods on deployed `sm-applets`. Applets can be coded with any high-level language such as Rust that supports compiling to `sm-wasm` binary code and binding to methods in the `sm-std` library at runtime
+- `sm-applets` - aka smart contracts. Blockmesh programs callable by users and other programs using `code transections`. The Spacemesh global computer is formed by users calling methods on deployed `sm-applets`. Applets can be coded with any high-level language such as Rust that supports compiling to `sm-wasm` binary code and binding to methods in the `sm-std` library at runtime
 - `sm-applet interface` - the structure of a `sm-applet` module. e.g. what imported namespaces are allowed, what symbols should be exported and what exception handlers should be called on exception.
 - `Code Transactions` - transactions calling `sm-applets` deployed on the Spacemesh global computer by users or by other `sm-applets`
-- `sm-vm` - The Spacemesh virtual machine. It is a metered `sm-wasm` interpreter supporting `metered execution` of `programmed transactions`
+- `sm-vm` - The Spacemesh virtual machine. It is a metered `sm-wasm` interpreter supporting `metered execution` of `code transactions`
 - `sm-rust` - a subset of the Rust programming language that produces valid `sm-wasm` when compiled to wasm
 - `Metered Execution` - Runtime sm-applets methods execution that implements gas metering and determines the amount of gas used by a method execution at runtime
 - `Gas Injection` - The process of injecting `metered execution` wasm code to `sm-applets`. The injection transforms compiled sm-wasm code to deployable sm-wasm code for metered execution
@@ -25,6 +25,7 @@ Please read the [wasm design docs](https://github.com/WebAssembly/design) first 
 - `sm-std` - The spacemesh standard runtime library. Provides bindings to the programs and accounts runtime state and utility functions. Provided in WASM and is bindable from higher-level dialects such as `sm-rust` as part of the toolchain
 - `sm-std-interface` - The interface definitions for the methods provided by and implemented by `sm-std`
 - `sm-debug` - a runtime library for debugging `sm-applets` in testnets
+- `Spacemesh App` - The Spacemesh client app (Wallet, Dashboard and Smart Con)
 
 ### Project Goals
 - Fully specify sm-wasm opcodes, injected metered code, the vm, the metering process, the std-library and the various tools used in the main dev workflows.
@@ -39,11 +40,13 @@ Please read the [wasm design docs](https://github.com/WebAssembly/design) first 
 - Do the [parity-wasm-tutorial](https://github.com/paritytech/pwasm-tutorial)
 - Watch these videos: [video 1](https://www.youtube.com/watch?v=2qXdPKlGh9g), [video 2](https://www.youtube.com/watch?v=Adcn-L59LRs)
 
+---
+
 # Use Cases
 
 ## Developer Main Use Case
 1. Write an applet in a high-level language
-2. Compile applet `sm-wasm`
+2. Compile applet to `sm-wasm`
 3. Deploy applet to a testnet (this includes sm-wasm validation)
 4. Debug applet on a testnet
 5. Deploy applet to mainent
@@ -56,19 +59,25 @@ Please read the [wasm design docs](https://github.com/WebAssembly/design) first 
 The user use cases will be implemented in the Spacemesh Wallet.
 
 # Epics
-- Specify `sm-wasm` valid wasm instruction-set
+- Specify `sm-wasm` valid wasm instructions-set
 - Specify `sm-std-interface` api
-- Specify `sm-applets interface`
 - Implement `sm-std` lib in Spacemesh node
-- Implement `sm-debug` `lib in Spacemesh node
-- Implement `sm-deployer` in Spacemesh node
+- Specify `sm-applets interface`
+- Design and implement `sm-debug` `lib in Spacemesh node
+- Design and implement `sm-deployer` in Spacemesh node
     - Implement `gas-injection` into `sm-wasm` code
     - Validate sm-wasm instruction set
     - Create valid sm-applet module
-- Implement `sm-vm` `metered execution`
+- Design and implement `sm-vm` `metered execution` of `code transactions`
 - Specify `sm-applets` module format
-    - shared memory
-    - entry points
-- Specify sm-rust, sm-c, sm-c++, etc... dialects
-    - Subset of higher-level language that compiled to valid sm-wasm instruction set
-- Implement `sm-toolchain` components
+    - exported shared memory
+    - exported entry points
+- Specify sm-rust, sm-c, sm-c++, sm-typescript, etc... dialects
+    - Subset of a higher-level language that is compiled to valid sm-wasm instruction set
+    - Spec must exclude language features which produces invalid sm-wasm instructions.
+- Specify `sm-toolchain` components
+    - Supported high-level langauges
+    - Supported wasm compilers
+    - Deploy applet via `Spacemesh App` (debug and productions deployments)
+    - Debug and log info in `Spacemesh full node`
+    - Execute `code transactions` from the `Spacemesh App`
