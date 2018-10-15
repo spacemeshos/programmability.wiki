@@ -12,10 +12,10 @@ Please read the [wasm design docs](https://github.com/WebAssembly/design) first 
 ### Definitions
 
 - `wasm` - Web assembly specs - the common instruction set, the binary formats, and runtime binding to external libs
-- `sm-wasm` - a deterministic subset of the wasm instructions set. e.g. excluding floating points ops and possible `NaN` floating points ops results which have an undefined sign bit. The language of `sm-wasm`
+- `sm-wasm` - a deterministic subset of the wasm instructions set. e.g. excluding floating points ops and possible `NaN` floating points ops results which have an undefined sign bit. sm-wasm is the language of `sm-applets`
 - `sm-applets` - aka smart contracts. Blockmesh programs callable by users and other programs using `code transactions`. The Spacemesh global computer is formed by users calling methods on deployed `sm-applets`. Applets can be coded with any high-level language such as Rust that supports compiling to `sm-wasm` binary code and binding to methods in the `sm-std` library at runtime
 - `Code Transactions` - transactions calling `sm-applets` deployed on the Spacemesh global computer by users or by other `sm-applets`
-- `sm-vm` - The Spacemesh virtual machine. It is metered sm-wasm interpreter supporting execution of `programmed transactions` with `metered execution`.
+- `sm-vm` - The Spacemesh virtual machine. It is a metered `sm-wasm` interpreter supporting `metered execution` of `programmed transactions`
 - `sm-rust` - a subset of the Rust programming language that produces valid `sm-wasm` when compiled to wasm
 - `Metered Execution` - Runtime sm-applets methods execution that implements gas metering and determines the amount of gas used by a method execution at runtime
 - `Gas Injection` - The process of injecting `metered execution` wasm code to `sm-applets`
