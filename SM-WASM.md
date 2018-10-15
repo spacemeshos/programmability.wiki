@@ -14,7 +14,7 @@ Please read the [wasm design docs](https://github.com/WebAssembly/design) first 
 - `wasm` - Web assembly specs - the common instruction set, the [binary format](https://github.com/WebAssembly/design/blob/master/BinaryEncoding.md), and runtime binding to external libs
 - `sm-wasm` - a deterministic subset of the wasm instructions set. e.g. excluding floating points ops and possible `NaN` floating points ops results which have an undefined sign bit. sm-wasm is the language of `sm-applets`
 - `sm-applets` - aka smart contracts. Blockmesh programs callable by users and other programs using `code transections`. The Spacemesh global computer is formed by users calling methods on deployed `sm-applets`. Applets can be coded with any high-level language such as Rust that supports compiling to `sm-wasm` binary code and binding to methods in the `sm-std` library at runtime
-- `sm-applet interface` - the structure of a `sm-applet` module. e.g. what imported namespaces are allowed, what symbols should be exported and what exception handlers should be called on exception.
+- `sm-applet interface` - the structure of every `sm-applet` module. e.g. what imported namespaces are allowed, what symbols should be exported and what exception handler should be called on an exception.
 - `Code Transactions` - transactions calling `sm-applets` deployed on the Spacemesh global computer by users or by other `sm-applets`
 - `sm-vm` - The Spacemesh virtual machine. It is a metered `sm-wasm` interpreter supporting `metered execution` of `code transactions`
 - `sm-rust` - a subset of the Rust programming language that produces valid `sm-wasm` when compiled to wasm
@@ -25,6 +25,7 @@ Please read the [wasm design docs](https://github.com/WebAssembly/design) first 
 - `sm-std` - The spacemesh standard runtime library. Provides bindings to the programs and accounts runtime state and utility functions. Provided in WASM and is bindable from higher-level dialects such as `sm-rust` as part of the toolchain
 - `sm-std-interface` - The interface definitions for the methods provided by and implemented by `sm-std`
 - `sm-debug` - a runtime library for debugging `sm-applets` in testnets
+- `applet interface` - The interface definition of an applet
 - `Spacemesh App` - The Spacemesh client app (Wallet, Dashboard and Smart Con)
 
 ### Project Goals
@@ -48,9 +49,11 @@ Please read the [wasm design docs](https://github.com/WebAssembly/design) first 
 1. Write an applet in a high-level language
 2. Compile applet to `sm-wasm`
 3. Deploy applet to a testnet (this includes sm-wasm validation)
-4. Debug applet on a testnet
+4. Debug applet on a testnet - read state and execute code transactions
 5. Deploy applet to mainent
-6. Perform additional tests on mainent
+6. Perform additional tests on mainent - read state and execute code transactions
+
+Reading applet state and execution of code transactions should be done via the wallet or via the Spacemesh API exposed by a full node or via the `Spacemesh Gateway` endpoint.
 
 ## User Main Use Case
 1. Read current applet state
@@ -58,13 +61,15 @@ Please read the [wasm design docs](https://github.com/WebAssembly/design) first 
 
 The user use cases will be implemented in the Spacemesh Wallet.
 
-----
-
 # Epics
 - Specify `sm-wasm` valid wasm instructions-set
 - Specify `sm-std-interface` api
 - Implement `sm-std` lib in Spacemesh node
-- Specify `sm-applets interface`
+- Specify the common `sm-applets interface`
+- Specify `sm-applet` interface
+    - Canonical format
+    - Representation of exported readable state
+    - Definition of exported transactional methods
 - Design and implement `sm-debug` `lib in Spacemesh node
 - Design and implement `sm-deployer` in Spacemesh node
     - Implement `gas-injection` into `sm-wasm` code
