@@ -5,9 +5,12 @@ This repo contains the design docs and a high level overview of `sm-wasm`. Space
 
 > WebAssembly (abbreviated Wasm) is a binary instruction format for a stack-based virtual machine. Wasm is designed as a portable target for compilation of high-level languages like C/C++/Rust, enabling deployment on the web for client and server applications.
 
-https://webassembly.org/
+https://webassembly.org
 
-Please read the [wasm design docs](https://github.com/WebAssembly/design) first and the [design rationale](https://github.com/WebAssembly/design/blob/master/Rationale.md).
+### Design rational
+> Define a portable, size- and load-time-efficient binary format to serve as a compilation target which can be compiled to execute at native speed by taking advantage of common hardware capabilities available on a wide range of platforms, including mobile and IoT.
+
+Please read the [wasm design docs](https://github.com/WebAssembly/design) and the full [design rationale](https://github.com/WebAssembly/design/blob/master/Rationale.md).
 
 ### Glossary
 
@@ -37,6 +40,8 @@ Please read the [wasm design docs](https://github.com/WebAssembly/design) first 
 - [ewasm](https://github.com/ewasm/design)
 - [partity-wasm](https://github.com/paritytech/pwasm-tutorial)
 
+The 2 projects employ slightly different design decisions but are otherwise mostly similar in their scopes and capabilities.
+
 ### Get up to speed on WASM smart contracts tech
 - Do the [parity-wasm-tutorial](https://github.com/paritytech/pwasm-tutorial)
 - Watch these videos: [video 1](https://www.youtube.com/watch?v=2qXdPKlGh9g), [video 2](https://www.youtube.com/watch?v=Adcn-L59LRs)
@@ -60,7 +65,7 @@ Reading applet state and execution of code transactions should be done via the w
 1. Read current applet state
 2. Execute a `programmed-transaction`
 
-The user use cases will be implemented in the Spacemesh Wallet.
+The user use cases will be implemented in the Spacemesh Wallet. The Wallet need to be able to accept an applet's interface and deployed address to generate the UI to work with the contract until the Spacemesh SDK ships with full support for smart contracts.
 
 # Epics
 - Specify `sm-wasm` valid wasm instructions-set
@@ -73,6 +78,12 @@ The user use cases will be implemented in the Spacemesh Wallet.
     - Canonical format
     - Representation of exported readable state
     - Definition of exported transactional methods
+- Specify state initialization in `sm-wasm`
+    - e.g. Deployer() method to initialize state
+- Specify local vars and memory usage in `sm-wasm`
+    - e.g. GetLocal() and SetLocal()
+    - Runtime memory allocation pattern
+- Specify `sm-wasm` metered execution gas costs
 - Design and implement `sm-debug` `lib in Spacemesh node
 - Design and implement `sm-deployer` in Spacemesh node
     1. Validate sm-wasm instructions set
