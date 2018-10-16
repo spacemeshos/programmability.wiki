@@ -91,10 +91,10 @@ The user use cases will be implemented in the Spacemesh Wallet. The Wallet need 
     - Out of gas exception handling
 - Design and implement `sm-debug` `lib in Spacemesh node
 - Design and implement `sm-deployer` in Spacemesh node
-    1. Validate sm-wasm instructions set
-    2. Implement `gas-injection` into Applet's `sm-wasm` code
-    3. Create deployable applet wasm module (including state initialization)
-    4. Create the applet's `sm-applet interface`
+    - Validate sm-wasm instructions set
+    - Implement `gas-injection` into Applet's `sm-wasm` code
+    - Create deployable applet wasm module (including state initialization)
+    - Create the applet's `sm-applet interface`
 - Design and implement `sm-vm` `metered execution` of `code transactions`
 - Specify `sm-applets` module format
     - exported shared memory
