@@ -83,12 +83,17 @@ The user use cases will be implemented in the Spacemesh Wallet. The Wallet need 
 - Specify local vars and memory usage in `sm-wasm`
     - e.g. GetLocal() and SetLocal()
     - Runtime memory allocation pattern
-- Specify `sm-wasm` metered execution gas costs
+- Build `sm-wasm` metered execution gas costs model
+    - Cost for each opcode
+    - Cost for each sm-std method call
+    - Cost for local variables
+    - Cost for additional ram allocation
+    - Out of gas exception handling
 - Design and implement `sm-debug` `lib in Spacemesh node
 - Design and implement `sm-deployer` in Spacemesh node
     1. Validate sm-wasm instructions set
     2. Implement `gas-injection` into Applet's `sm-wasm` code
-    3. Create deployable applet wasm module
+    3. Create deployable applet wasm module (including state initialization)
     4. Create the applet's `sm-applet interface`
 - Design and implement `sm-vm` `metered execution` of `code transactions`
 - Specify `sm-applets` module format
