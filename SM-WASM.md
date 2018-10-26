@@ -36,11 +36,13 @@ Please read the [wasm design docs](https://github.com/WebAssembly/design) and th
 - Provide tutorials, walkthroughs and examples for coding, testing and deploying smart contracts in rust to the Spacemesh testnet and mainnet
 - Specify a substet of wasm to remove some local non-determinism. e.g. floating points ops
 
-### Related projects
-- [ewasm](https://github.com/ewasm/design)
-- [partity-wasm](https://github.com/paritytech/pwasm-tutorial)
+### Resources and Relevant Projects
 
 The 2 projects employ slightly different design decisions but are otherwise mostly similar in their scopes and capabilities.
+- [ewasm](https://github.com/ewasm/design)
+- [partity-wasm](https://github.com/paritytech/pwasm-tutorial)
+- [wagon](https://github.com/go-interpreter/wagon)
+- [evmvc](https://ethereum.github.io/evmc/)
 
 ### Get up to speed on WASM smart contracts tech
 - Do the [parity-wasm-tutorial](https://github.com/paritytech/pwasm-tutorial)
