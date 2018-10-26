@@ -1,5 +1,5 @@
 ## Motivation
-This repo contains the design docs and a high level overview of `sm-wasm`. SpacemeshOS is a blockmesh operating system designed to run a base cryptocurrency (Spacemesh Coins), smart contracts and tokens. sm-wasm is the  technology included in Spacemesh to enable programmable money. Our goal is to provide a modern and robust smart contracts toolchain and vm based on wasm.
+This repo contains the design docs and a high level overview of `sm-wasm`. SpacemeshOS is a blockmesh operating system designed to run a base cryptocurrency (Spacemesh Coins), smart contracts and tokens. sm-wasm is the technology included in Spacemesh to enable programmable money. Our goal is to provide a modern and robust smart contracts toolchain and vm based on wasm.
 
 ## About WASM
 
@@ -7,7 +7,9 @@ This repo contains the design docs and a high level overview of `sm-wasm`. Space
 
 https://webassembly.org
 
-### wasm tech for modern smart contracts - pros
+Generally speaking, wasm tech includes the various wasm specifications as well as open source dev toolchains and wasm interpreters / VMs
+
+### Wasm tech for modern smart contracts - pros
 1. Extensive programming languages support - rust, AssemblyScript, c, c++. Developers can choose any language and toolset that supports compilation to wasm. Developers are not limited to domain-specific languages such as Solidity and can use their fave general purpose programming language  
 2. Lower gas costs - many ops will cost less in terms of estimated CPU cycles compared to the EVM CPU cycles due to better use of variable types beyond int256 for most operations
 3. Large ecosystem  - wasm interpeters, jit compilers, plugins, etc... There's no need to build an ad-hoc smart contracts VM from scratch - a robust VM that is designed to use in other applications such as [Chrome V8](https://en.wikipedia.org/wiki/Chrome_V8) may be utilized
@@ -27,14 +29,14 @@ Please read the [wasm design docs](https://github.com/WebAssembly/design) and th
 
 - `wasm` - Web assembly specs - the common instruction set, the [binary format](https://github.com/WebAssembly/design/blob/master/BinaryEncoding.md), and runtime binding to external libs
 - `sm-wasm` - a deterministic subset of the wasm instructions set. e.g. excluding floating points ops and possible `NaN` floating points ops results which have an undefined sign bit. `sm-wasm` is the language of `sm-applets`
-- `sm-applets` - aka smart contracts. Blockmesh programs callable by users and other programs using `code transections`. The Spacemesh global computer is formed by users calling methods on deployed `sm-applets`. Applets can be coded with any high-level language such as Rust that supports compiling to `sm-wasm` binary code and binding to methods in the `sm-std` library at runtime
+- `sm-applets` - aka smart contracts or just applets. Blockmesh programs callable by users and other programs using `code transections`. The Spacemesh global computer is formed by users calling methods on deployed `sm-applets`. Applets can be coded with any high-level language such as Rust that supports compiling to `sm-wasm` binary code and binding to methods in the `sm-std` library at runtime
 - `sm-applet interface` - the structure of every `sm-applet` module. e.g. what imported namespaces are allowed, what symbols should be exported and what exception handler should be called on an exception.
 - `Code Transactions` - transactions calling `sm-applets` deployed on the Spacemesh global computer by users or by other `sm-applets`
 - `sm-vm` - The Spacemesh virtual machine. It is a metered `sm-wasm` interpreter supporting `metered execution` of `code transactions`
 - `sm-rust` - a subset of the Rust programming language that produces valid `sm-wasm` when compiled to wasm
 - `Metered Execution` - Runtime sm-applets methods execution that implements gas metering and determines the amount of gas used by a method execution at runtime
 - `Gas Injection` - The process of injecting `metered execution` wasm code to `sm-applets`. The injection transforms compiled sm-wasm code to deployable sm-wasm code for metered execution
-- `sm-deployer` - A runtime component which is a part of the Spacemesh full node software package that: (1) validates that wasm code is a valid `sm-wasm` code, (2) injects gas metering code to `sm-applets` and (3) creates a deployable `sm-wasm binary` for blockmesh deployment
+- `sm-deployer` - A runtime component which is a part of the Spacemesh full node software package that: (1) validates that wasm code is a valid `sm-wasm` code, (2) injects gas metering code to `sm-applets` and (3) creates a deployable `sm-wasm binary` for blockmesh deployment (4) possibly remove debugging code from production deployments
 - `sm-toolchain` - The developers tools that enable writing, debugging, testing and deploying `sm-applets`
 - `sm-std` - The spacemesh standard runtime library. Provides bindings to the programs and accounts runtime state and utility functions. Provided in wasm and is bindable from higher-level languages such as rust and c as part of the supported toolchain
 - `sm-std-interface` - The interface definitions for the methods provided by and implemented by `sm-std`
@@ -65,18 +67,18 @@ The following 2 projects employ slightly different design decisions but are othe
 # Use Cases
 
 ## Developer Main Use Case
-1. Write an applet in ANY high-level language that can (1) compile to wasm (2) bind to the `sm-std` and `sm-debug` libraries
+1. Write an applet in ANY high-level language that can (1) compile to wasm (2) bind to the `sm-std` (and possibly `sm-debug` libraries)
 3. Deploy the applet to a testnet
 4. Debug the applet - read state and execute code transactions
 5. Deploy the applet to mainent
 6. Perform additional tests on mainent - read state and execute code transactions
 
-- Deployment involves sm-wasm code validation, metering code injection
+- Deployment involves (1) sm-wasm code validation,  (2) metering code injection (and possibly debug code removal)
 - Reading applet state and execution of code transactions should be done via the `Spacemesh App` or via the `Spacemesh API` which provided by a full node or via the `Spacemesh Gateway` endpoint
 - Execution of applet code by full node is by loading an applet sm-wasm code to a `wasm-vm`, binding it with the node's sm-std library and, providing transaction data to methods, executing methods, checking gas availability, handling exceptions, etc...
 
 ## User Main Use Case
-1. Read applet current state. e.g. Users token balance in an apllet which manages a token ledger
+1. Read applet current state. e.g. Users token balance in an applet which manages a token ledger
 2. Execute a `programmed-transaction`
 
 - The user use cases will be implemented in the Spacemesh App.
