@@ -87,43 +87,58 @@ The following 2 projects employ slightly different design decisions but are othe
 ---
 
 # Epics
-- Specify `sm-wasm` valid wasm instructions-set
+- Specify `sm-wasm` instructions-set. This involves specific unsupported wasm opcodes
+
 - Specify `sm-std-interface` api
     - Read blockmesh state
+    - R/W applet state
     - Concrete types (big int, hash, address, etc...)
+
 - Implement `sm-std` lib in Spacemesh node
+
 - Specify the common `sm-applets interface`
+
 - Specify `sm-applet` interface
     - Canonical format
     - Representation of exported readable state
     - Definition of exported transactional methods
+
 - Specify state initialization in `sm-wasm`
-    - e.g. Deployer() method to initialize state
+    - e.g. Deployer() method to initialize state. a.k,a construction
+
 - Specify local vars and memory usage in `sm-wasm`
     - e.g. GetLocal() and SetLocal()
     - Runtime memory allocation pattern
+
 - Build `sm-wasm` metered execution gas costs model
     - Cost for each opcode
     - Cost for each sm-std method call
     - Cost for local variables
     - Cost for additional ram allocation
     - Out of gas exception handling
+    - Cost for store i/o (reading applet state and writhing applet state)
+
 - Design and implement `sm-debug` `lib in Spacemesh node
+
 - Design and implement `sm-deployer` in Spacemesh node
     - Validate sm-wasm instructions set
     - Implement `gas-injection` into Applet's `sm-wasm` code
-    - Create deployable applet wasm module (including state initialization)
+    - Create deployable applet wasm module and deploy it (including applet state initialization)
     - Create the applet's `sm-applet interface`
+
 - Design and implement `sm-vm` `metered execution` of `code transactions`
 - Specify `sm-applets` module format
     - exported shared memory
     - exported entry points
+
 - Specify sm-rust, sm-c, sm-c++, sm-typescript, etc... dialects
     - Subset of a higher-level language that is compiled to valid sm-wasm instruction set
-    - Spec must exclude language features which produces invalid sm-wasm instructions.
+    - Spec must exclude language features which produces invalid sm-wasm instructions
+    - Spec canonical format for writting an applet in each of these languages. e.g. constructions, public methods, etc...
+
 - Specify `sm-toolchain` components
-    - Supported high-level languages
-    - Supported wasm compilers for each supported high-level language
-    - Deploy applet via `Spacemesh App` (debug and productions deployments)
-    - Debug and log info in `Spacemesh full node`
+    - Supported high-level languages - in theory, most languages that don't rely on garbage collection and have a good wasm compiler can be supported
+    - Supported wasm compilers for each supported high-level language - in theory most robust wasm compilers can be supported
+    - Deploy applet via `Spacemesh App` flow (debug and productions deployments)
+    - Debug and log info in a `Spacemesh full node`
     - Execute `code transactions` from the `Spacemesh App`
