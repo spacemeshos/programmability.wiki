@@ -7,6 +7,17 @@ This repo contains the design docs and a high level overview of `sm-wasm`. Space
 
 https://webassembly.org
 
+### Reasons for building a wasm-based VM and toolchain for modern smart contracts
+1. Extensive programming languages support - rust, AssemblyScript, c, c++. Developers can choose any language and toolset that supports compilation to wasm. Developers are not limited to domain-specific languages such as Solidity and can use their fave general purpose programming language  
+2. Lower gas costs - many ops will cost less in terms of estimated CPU cycles compared to the EVM CPU cycles due to better use of variable types beyond int256 for most operations
+3. Large ecosystem  - wasm interpeters, jit compilers, plugins, etc... There's no need to build an ad-hoc smart contracts VM from scratch - a robust VM that is designed to use in other applications such as [Chrome V8](https://en.wikipedia.org/wiki/Chrome_V8) may be utilized 
+4. Wasm tech is not controlled by any one entity and is patent-free - it is a consortium based standard with support of all browser makers
+5. Good industry momentum behind wasm - all major browsers support it. The tech is mature to a level that real complex apps can run in wasm in the browser. e.g. Unreal gaming engine 4
+
+### Wasm-based VM concerns
+1. Wasm is a relative young tech and likely introduces new smart contract attack surfaces
+2. Metering injection to wasm code and code validation at deploy time is complex and may introduce new security risks
+
 ### Design rational
 > Define a portable, size- and load-time-efficient binary format to serve as a compilation target which can be compiled to execute at native speed by taking advantage of common hardware capabilities available on a wide range of platforms, including mobile and IoT.
 
