@@ -22,6 +22,7 @@ Generally speaking, wasm tech includes the various wasm specifications as well a
 ### wasm tech for modern smart contracts - cons
 1. Wasm is a relative young tech and likely introduces new smart contract attack surfaces
 2. Metering injection to wasm code and code validation at deploy time is complex and may introduce new security risks
+3. JIT runtime may introduce code optimizations that may introduce new security vulnerabilities that malicious code may take advantage of as they are designed to optimize for the end user experience over execution correctness
 
 ### Design rational
 > Define a portable, size- and load-time-efficient binary format to serve as a compilation target which can be compiled to execute at native speed by taking advantage of common hardware capabilities available on a wide range of platforms, including mobile and IoT.
@@ -70,15 +71,16 @@ The following 2 projects employ slightly different design decisions but are othe
 # Use Cases
 
 ## Developer Main Use Case
-1. Write an applet in ANY high-level language that can (1) compile to wasm (2) bind to the `sm-std` (and possibly `sm-debug` libraries)
-3. Deploy the applet to a testnet
-4. Debug the applet - read state and execute code transactions
-5. Deploy the applet to mainent
-6. Perform additional tests on mainent - read state and execute code transactions
 
-- Deployment involves (1) sm-wasm code validation,  (2) metering code injection (and possibly debug code removal)
-- Reading applet state and execution of code transactions should be done via the `Spacemesh App` or via the `Spacemesh API` which provided by a full node or via the `Spacemesh Gateway` endpoint
-- Execution of applet code by full node is by loading an applet sm-wasm code to a `wasm-vm`, binding it with the node's sm-std library and, providing transaction data to methods, executing methods, checking gas availability, handling exceptions, etc...
+1. Write an applet in ANY high-level language that can (1) compile to wasm (2) bind to `sm-std` (and possibly `sm-debug`) library
+2. Deploy the applet to a testnet
+3. Debug the applet - read state and execute code transactions
+4. Deploy the applet to mainent
+5. Perform additional tests on mainent - read state and execute code transactions
+
+- Deployment involves (1) sm-wasm code validation, (2) metering code injection (and possibly debug code removal)
+- Reading applet state and code transactions execution  should be done via the `Spacemesh App` or via the `Spacemesh API` which is provided by a full node or via the `Spacemesh Gateway` endpoint
+- Execution of applet code by full node is implemented by loading an applet sm-wasm code to a `wasm-vm`, binding it with the node's sm-std library and, providing transaction data to callable methods, executing callable methods, checking gas availability, handling exceptions, etc...
 
 ## User Main Use Case
 1. Read applet current state. e.g. Users token balance in an applet which manages a token ledger
