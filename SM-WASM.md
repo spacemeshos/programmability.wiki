@@ -22,7 +22,7 @@ Generally speaking, wasm tech includes the various wasm specifications as well a
 ### wasm tech for modern smart contracts - cons
 1. Wasm is a relative young tech and likely introduces new smart contract attack surfaces
 2. Metering injection to wasm code and code validation at deploy time is complex and may introduce new security risks
-3. JIT runtime may introduce code optimizations that may introduce new security vulnerabilities that malicious code may take advantage of as they are designed to optimize for the end user experience over execution correctness
+3. JIT runtimes may perform code optimizations that introduce new security vulnerabilities that malicious code may take advantage of, as they are designed to optimize for the end user experience over execution correctness
 
 ### Design rational
 > Define a portable, size- and load-time-efficient binary format to serve as a compilation target which can be compiled to execute at native speed by taking advantage of common hardware capabilities available on a wide range of platforms, including mobile and IoT.
@@ -79,14 +79,14 @@ The following 2 projects employ slightly different design decisions but are othe
 5. Perform additional tests on mainent - read state and execute code transactions
 
 - Deployment involves (1) sm-wasm code validation, (2) metering code injection (and possibly debug code removal)
-- Reading applet state and code transactions execution  should be done via the `Spacemesh App` or via the `Spacemesh API` which is provided by a full node or via the `Spacemesh Gateway` endpoint
+- Reading applet state and code transactions execution should be done via the `Spacemesh App` or via the `Spacemesh API` which is provided by a full node or via the `Spacemesh Gateway` endpoint
 - Execution of applet code by full node is implemented by loading an applet sm-wasm code to a `wasm-vm`, binding it with the node's sm-std library and, providing transaction data to callable methods, executing callable methods, checking gas availability, handling exceptions, etc...
 
 ## User Main Use Case
 1. Read applet current state. e.g. Users token balance in an applet which manages a token ledger
 2. Execute a `programmed-transaction`
 
-- The user use cases will be implemented in the Spacemesh App.
+- The user use cases will be implemented in the `Spacemesh App`.
 - The App need to be able to accept an applet's interface and deployed address to generate the UI to work with the contract until the Spacemesh SDK ships with full support for smart contracts.
 
 ---
