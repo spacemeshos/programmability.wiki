@@ -20,6 +20,7 @@ Generally speaking, wasm tech includes the various wasm specifications as well a
 ### wasm tech for modern smart contracts - cons
 1. Wasm is a relative young tech and likely introduces new smart contract attack surfaces
 2. Metering injection to wasm code and code validation at deploy time is complex and may introduce new security risks
+3. JIT runtime may introduce code optimizations that may introduce new security vulnerabilities that malicious code may take advantage of as they are designed to optimize for the end user experience over execution correctness
 
 ### Design rational
 > Define a portable, size- and load-time-efficient binary format to serve as a compilation target which can be compiled to execute at native speed by taking advantage of common hardware capabilities available on a wide range of platforms, including mobile and IoT.
