@@ -154,6 +154,7 @@ The following 2 projects employ slightly different design decisions but are othe
 - [Spidermonkey](https://developer.mozilla.org/en-US/docs/Mozilla/Projects/SpiderMonkey) - runs in Firefox. c/c++ lib
 - [WAVM](https://github.com/WAVM/WAVM). c/c++ lib
 - [Life](https://github.com/perlin-network/life) - go lib designed for go apps
+- Nondeterminism in WASM notes: https://github.com/WebAssembly/design/blob/master/Nondeterminism.md
 
 ### Wasm interpreters
 - Wagon
