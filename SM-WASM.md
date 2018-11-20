@@ -158,6 +158,9 @@ The following 2 projects employ slightly different design decisions but are othe
 - [brighter-future](http://troubles.md/posts/rust-smart-contracts/)
 - [why-write-in-rust](http://troubles.md/posts/why-write-smart-contracts-in-rust/)
 - [Fleetwood] (https://github.com/paritytech/fleetwood)
+- [Smart Contracts in WASM](https://www.parity.io/wasm-smart-contract-development/)
+- [Parity WASM Wiki](https://wiki.parity.io/WebAssembly-Links.html)
+
 ### Wasm interpreters
 - Wagon
 
