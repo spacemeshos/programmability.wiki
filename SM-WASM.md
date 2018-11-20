@@ -155,7 +155,9 @@ The following 2 projects employ slightly different design decisions but are othe
 - [WAVM](https://github.com/WAVM/WAVM). c/c++ lib
 - [Life](https://github.com/perlin-network/life) - go lib designed for go apps
 - Nondeterminism in WASM notes: https://github.com/WebAssembly/design/blob/master/Nondeterminism.md
-
+- [brighter-future](http://troubles.md/posts/rust-smart-contracts/)
+- [why-write-in-rust](http://troubles.md/posts/why-write-smart-contracts-in-rust/)
+- [Fleetwood] (https://github.com/paritytech/fleetwood)
 ### Wasm interpreters
 - Wagon
 
