@@ -139,7 +139,7 @@ The following 2 projects employ slightly different design decisions but are othe
 - Specify sm-rust, sm-c, sm-c++, sm-typescript, etc... dialects
     - Subset of a higher-level language that is compiled to valid sm-wasm instruction set
     - Spec must exclude language features which produces invalid sm-wasm instructions
-    - Spec canonical format for writting an applet in each of these languages. e.g. constructions, public methods, etc...
+    - Spec canonical format for writing an applet in each of these languages. e.g. constructions, public methods, etc...
 
 - Specify `sm-toolchain` components
     - Supported high-level languages - in theory, most languages that don't rely on garbage collection and have a good wasm compiler can be supported
@@ -150,6 +150,7 @@ The following 2 projects employ slightly different design decisions but are othe
 
 ## Additional Resources
 ### WASM VMs - JITs
+- [WASMER](https://wasmer.io/)
 - [V8](https://github.com/v8/v8) - runs in Chrome. c/c++ lib
 - [Spidermonkey](https://developer.mozilla.org/en-US/docs/Mozilla/Projects/SpiderMonkey) - runs in Firefox. c/c++ lib
 - [WAVM](https://github.com/WAVM/WAVM). c/c++ lib
@@ -166,3 +167,6 @@ The following 2 projects employ slightly different design decisions but are othe
 
 ### Research notes
 - JIT VMs can be x100 faster than AST interrupters
+
+
+
