@@ -22,17 +22,23 @@ Generally speaking, wasm tech includes the various wasm specifications as well a
 ### wasm tech for modern smart contracts - cons
 1. Wasm is a relative young tech and likely introduces new smart contract attack surfaces
 2. Metering injection to wasm code and code validation at deploy time is complex and may introduce new security risks
-3. JIT runtimes may perform code optimizations that introduce new security vulnerabilities that malicious code may take advantage of, as they are designed to optimize for the end user experience over execution correctness
+3. JIT runtimes may perform code optimizations that introduce new security vulnerabilities that malicious code may take advantage of, as they are designed to optimize for the end user experience over execution correctness. This means that it is highly-likely that a blockchain-first JIT VM needs to be developed from scratch, and non-blockchain-first-vms may not be reused.
 
 ### Design rational
 > Define a portable, size and load-time-efficient binary format to serve as a compilation target which can be compiled to execute at native speed by taking advantage of common hardware capabilities available on a wide range of platforms, including mobile and IoT.
 
 Please read the [wasm design docs](https://github.com/WebAssembly/design) and the full [design rationale](https://github.com/WebAssembly/design/blob/master/Rationale.md).
 
+### SM-WASM High Level Goals
+1. Design a DSL (domain specific languages) that makes it easy to write smart contracts in c or in Rust programming languages
+2. Design the std library that enables devs to interact with the Spacemesh global computer state and deployed functions
+3. Build a security and determinism focused JIT compiler and VM for wasm smart contracts execution
+4. Work closely with other blockchain projects on common shared functionality and capabilities such as a blockchain-first JIT VM for wasm and metered code runtime enforcement injection.
+
 ### Glossary
 
 - `wasm` - Web assembly specs - the common instruction set, the [binary format](https://github.com/WebAssembly/design/blob/master/BinaryEncoding.md), and runtime binding to external libs
-- `sm-wasm` - a deterministic subset of the wasm instructions set. e.g. excluding floating points ops and possible `NaN` floating points ops results which have an undefined sign bit. `sm-wasm` is the language of `sm-applets`
+- `sm-wasm` - a deterministic subset of the wasm instructions set. e.g. excluding floating points ops and possible `NaN` floating points ops results which have an undefined sign bit. `sm-wasm` is the language of `sm-applets`. `sm-wasm` can also be described as a DSL (domain specific language)
 - `sm-applets` - aka smart contracts or just applets. Blockmesh programs callable by users and other programs using `code transections`. The Spacemesh global computer is formed by users calling methods on deployed `sm-applets`. Applets can be coded with any high-level language such as Rust that supports compiling to `sm-wasm` binary code and binding to methods in the `sm-std` library at runtime
 - `sm-applet interface` - the structure of every `sm-applet` module. e.g. what imported namespaces are allowed, what symbols should be exported and what exception handler should be called on an exception.
 - `Code Transactions` - transactions calling `sm-applets` deployed on the Spacemesh global computer by users or by other `sm-applets`
@@ -47,11 +53,6 @@ Please read the [wasm design docs](https://github.com/WebAssembly/design) and th
 - `sm-debug` - a runtime library for debugging `sm-applets` in testnets
 - `applet interface` - The interface definition of a sm-applet
 - `Spacemesh App` - The Spacemesh client app (Wallet, Dashboard and Smart Con)
-
-### Project High Level Goals
-1. Design a DSL (domain specific languages) that makes it easy to write smart contracts in c or in Rust programming languages
-2. Design the std library that enables devs to interact with the Spacemesh global computer state and deployed functions
-2. Build a security and determinism focus JIT compiler and VM for wasm smart contracts 
 
 ### Project Detailed Goals
 - Fully specify sm-wasm opcodes, injected metered code, the vm, the metering process, the std-library and the various tools used in the main dev workflows
@@ -172,6 +173,3 @@ The following projects employ slightly different design decisions but are otherw
 
 ### Research notes
 - JIT VMs can be x100 faster than AST interrupters
-
-
-
