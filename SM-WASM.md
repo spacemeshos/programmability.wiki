@@ -25,7 +25,7 @@ Generally speaking, wasm tech includes the various wasm specifications as well a
 3. JIT runtimes may perform code optimizations that introduce new security vulnerabilities that malicious code may take advantage of, as they are designed to optimize for the end user experience over execution correctness
 
 ### Design rational
-> Define a portable, size- and load-time-efficient binary format to serve as a compilation target which can be compiled to execute at native speed by taking advantage of common hardware capabilities available on a wide range of platforms, including mobile and IoT.
+> Define a portable, size and load-time-efficient binary format to serve as a compilation target which can be compiled to execute at native speed by taking advantage of common hardware capabilities available on a wide range of platforms, including mobile and IoT.
 
 Please read the [wasm design docs](https://github.com/WebAssembly/design) and the full [design rationale](https://github.com/WebAssembly/design/blob/master/Rationale.md).
 
@@ -55,7 +55,7 @@ Please read the [wasm design docs](https://github.com/WebAssembly/design) and th
 
 ### Resources and Relevant Projects
 
-The following 2 projects employ slightly different design decisions but are otherwise mostly similar in their scopes and capabilities.
+The following projects employ slightly different design decisions but are otherwise mostly similar in their scope:
 - [ewasm](https://github.com/ewasm/design)
 - [partity-wasm](https://github.com/paritytech/pwasm-tutorial)
 - [wagon](https://github.com/go-interpreter/wagon)
