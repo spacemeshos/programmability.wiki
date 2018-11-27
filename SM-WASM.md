@@ -155,7 +155,7 @@ The following projects employ slightly different design decisions but are otherw
     - Execute `code transactions` from the `Spacemesh App`
 
 ## Additional Resources
-### WASM VMs - JITs
+### WASM VMs - JIT/AOT compilers
 - [WASMER](https://wasmer.io/)
 - [V8](https://github.com/v8/v8) - runs in Chrome. c/c++ lib
 - [Spidermonkey](https://developer.mozilla.org/en-US/docs/Mozilla/Projects/SpiderMonkey) - runs in Firefox. c/c++ lib
@@ -172,4 +172,4 @@ The following projects employ slightly different design decisions but are otherw
 - Wagon
 
 ### Research notes
-- JIT VMs can be x100 faster than AST interrupters
+- JIT/AOT VMs can be x100 faster than AST interrupters
