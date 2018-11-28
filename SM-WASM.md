@@ -35,9 +35,9 @@ Please read the [wasm design docs](https://github.com/WebAssembly/design) and th
 3. Build a security and determinism focused JIT compiler and VM for wasm smart contracts execution
 4. Work closely with other blockchain projects on common shared functionality and capabilities such as a blockchain-first JIT VM for wasm and metered code runtime enforcement injection.
 
-### Requirements for Spacemesh Smart Contract focus VM
+### Spacemesh VM Requirements
 - Must provide JIT/AOT compilation of wasm code to native assembly code
-- Must provide 100% deterministic and correct execution on all supported native desktop OSs (Windoz, Linux, OS X)
+- Must provide 100% deterministic and correct execution on all supported native desktop OSs (Windows, Linux, OS X)
 - Must be optimized for security performance above the end user experience
 - Must support metered code execution
 
@@ -90,8 +90,8 @@ The following projects employ slightly different design decisions but are otherw
 4. Deploy the applet to mainent
 5. Perform additional tests on mainent - read state and execute code transactions
 
-- Deployment involves (1) sm-wasm code validation, (2) metering code injection (and possibly debug code removal)
-- Reading applet state and code transactions execution should be done via the `Spacemesh App` or via the `Spacemesh API` which is provided by a full node or via the `Spacemesh Gateway` endpoint
+- Deployment involves (1) sm-wasm code validation, (2) metering code injection (and possibly debug code removal). Code validation includes conformance with the DSL spec and linkable external libs rule. e.g. Code may only link to sm-std and to sm-debug. Code injection involves adding metering to each code execution bunch and loops with runtime defined number of iterations.
+- Reading applet state and code transactions execution should be done via the `Spacemesh App` or via the `Spacemesh API` which is provided by a full node or via the `Spacemesh Gateway` endpoint.
 - Execution of applet code by full node is implemented by loading an applet sm-wasm code to a `wasm-vm`, binding it with the node's sm-std library and, providing transaction data to callable methods, executing callable methods, checking gas availability, handling exceptions, etc...
 
 ## User Main Use Case
