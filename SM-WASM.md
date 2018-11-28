@@ -1,4 +1,4 @@
-## Motivation
+execution## Motivation
 This repo contains the design docs and a high level overview of `sm-wasm`. SpacemeshOS is a blockmesh operating system designed to run a base cryptocurrency (Spacemesh Coins), smart contracts and tokens. sm-wasm is the technology included in Spacemesh to enable programmable money. Our goal is to provide a modern and robust smart contracts toolchain and VM based on wasm.
 
 ## About WASM
@@ -34,6 +34,12 @@ Please read the [wasm design docs](https://github.com/WebAssembly/design) and th
 2. Design the std library that enables devs to interact with the Spacemesh global computer state and deployed functions
 3. Build a security and determinism focused JIT compiler and VM for wasm smart contracts execution
 4. Work closely with other blockchain projects on common shared functionality and capabilities such as a blockchain-first JIT VM for wasm and metered code runtime enforcement injection.
+
+### Requirements for Spacemesh Smart Contract focus VM
+- Must provide JIT/AOT compilation of wasm code to native assembly code
+- Must provide 100% deterministic and correct execution on all supported native desktop OSs (Windoz, Linux, OS X)
+- Must be optimized for security performance above the end user experience
+- Must support metered code execution
 
 ### Glossary
 
