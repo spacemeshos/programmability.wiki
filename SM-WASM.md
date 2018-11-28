@@ -37,9 +37,13 @@ Please read the [wasm design docs](https://github.com/WebAssembly/design) and th
 
 ### Spacemesh VM Requirements
 - Must provide JIT/AOT compilation of wasm code to native assembly code
-- Must provide 100% deterministic and correct execution on all supported native desktop OSs (Windows, Linux, OS X)
+- Must provide 100% deterministic and correct execution on all supported native desktop OSs (Windows, Linux, OS X). This includes not performing any compilation optimizations that may introduce non-determinism or ignore thrown exceptions
 - Must be optimized for security performance above the end user experience
 - Must support metered code execution
+
+### Issues with Browser-focused VMs
+- Non-deterministic behavior due to compilation optimizations
+- May silently handle some exceptional conditions as they are optimized for the user experience
 
 ### Glossary
 
