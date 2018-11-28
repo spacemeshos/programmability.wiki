@@ -12,7 +12,7 @@ Generally speaking, wasm tech includes the various wasm specifications as well a
 ### Wasm tech for modern smart contracts - pros
 1. Extensive programming languages support - rust, AssemblyScript, c, c++. Developers can choose any language and toolset that supports compilation to wasm. Developers are not limited to domain-specific languages such as Solidity and can use their fave general purpose programming language  
 2. Lower gas costs - many ops will cost less in terms of estimated CPU cycles compared to the EVM CPU cycles due to better use of variable types beyond int256 for most operations.
-3. Large ecosystem  - wasm interpreters, jit compilers, plugins, etc... There's no need to build an ad-hoc smart contracts VM from scratch - a robust VM that is designed to use in other applications such as [Chrome V8](https://en.wikipedia.org/wiki/Chrome_V8) may be utilized
+3. Large ecosystem  - wasm interpreters, jit compilers, plugins, tools and backends for various programming languages
 4. Wasm tech is not controlled by any one entity and is patent-free - it is a consortium based standard with support of all browser makers. Wasm is lead by a W3C working group with lots of participants.
 5. Good industry momentum behind wasm - all major browsers support it. The tech is mature to a level that real complex apps can run in wasm in the browser. e.g. Unreal gaming engine 4
 6. 2 JIT VMs in production supported by large organizations - V8 and SpiderMonkey
