@@ -1,4 +1,4 @@
-execution## Motivation
+## Motivation
 This repo contains the design docs and a high level overview of `sm-wasm`. SpacemeshOS is a blockmesh operating system designed to run a base cryptocurrency (Spacemesh Coins), smart contracts and tokens. sm-wasm is the technology included in Spacemesh to enable programmable money. Our goal is to provide a modern and robust smart contracts toolchain and VM based on wasm.
 
 ## About WASM
