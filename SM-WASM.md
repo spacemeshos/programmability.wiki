@@ -166,7 +166,7 @@ The following projects employ slightly different design decisions but are otherw
 
 ## Additional Resources
 ### WASM VMs - JIT/AOT compilers
-- [WASMER](https://wasmer.io/)
+- [WASMER](https://wasmer.io/). [Architecture](https://github.com/wasmerio/wasmer/blob/master/ARCHITECTURE.md)
 - [V8](https://github.com/v8/v8) - runs in Chrome. c/c++ lib
 - [Spidermonkey](https://developer.mozilla.org/en-US/docs/Mozilla/Projects/SpiderMonkey) - runs in Firefox. c/c++ lib
 - [WAVM](https://github.com/WAVM/WAVM). c/c++ lib
